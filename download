@@ -1,0 +1,13 @@
+node_modules/
+.firebase/
+.firebaserc
+.env
+*.local.js
+.DS_Store
+
+# Keine Schuelerdaten oder persoenlichen Links einchecken
+*zugangslinks*.csv
+*ergebnisse*.csv
+*schueler*.csv
+serviceAccount*.json
+*-adminsdk-*.json

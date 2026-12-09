@@ -1,0 +1,10 @@
+{
+  "name": "2-er-gruppen-rad",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check web/app.js && node --check web/shared-backend.js && node --check web/shared-logic.js && node --check web/draw-logic.js && node --check web/episode-result.js && node --check web/checkin-status.js && node --check web/wheel-spin-guard.js && node --check web/wheel-motion.js && node --check web/wheel-audio.js && node --check web/config.js"
+  }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#152938">
+  <meta name="description" content="Gemeinsamer Check-in und faire, synchronisierte Einteilung in zwei Gruppen für Schulklassen.">
+  <title>2-er-Gruppen-Rad</title>
+  <link rel="stylesheet" href="./style.css?v=gruppen-v1-20261209">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-icon">✳</span><span>GRUPPEN<span class="brand-light">·RAD</span></span></div>
+    <div class="header-right"><span id="buildBadge" class="build-version" title="Stand der tatsächlich geladenen JavaScript-Anwendung">Lädt Gruppenrad v1 …</span><span id="connection" class="connection" aria-live="polite">Verbinde …</span><button id="teacherNav" class="btn text-button" type="button">Lehrerbereich</button></div>
+  </header>
+  <main class="main">
+    <section id="landing" class="landing card">
+      <div class="eyebrow">Gemeinsam · zufällig · gerecht</div>
+      <h1>Ein Klick.<br><em>Zwei Gruppen.</em></h1>
+      <p>Alle Schülerinnen und Schüler checken ein. Erst wenn die Lehrperson die Runde schließt, werden Gruppe 1 und Gruppe 2 fair ausgelost.</p>
+      <div class="notice">Für Schülerinnen und Schüler: Öffne den <strong>gemeinsamen Klassenlink</strong> und gib deinen Namen ein. Ein Name kann pro Runde nur einmal eingecheckt werden.</div>
+      <button id="landingTeacher" class="btn primary" type="button">Zum Lehrerbereich <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="studentApp" class="hidden" aria-label="Teilnahme">
+      <div class="student-layout">
+        <div class="card student-main">
+          <div class="eyebrow" id="studentEyebrow">Deine Teilnahme</div>
+          <h1 id="studentHeading">Bereit zum Check-in?</h1>
+          <p id="studentSub" class="muted">Ein Klick genügt. Danach wartest du gemeinsam mit allen anderen auf die Auslosung.</p>
+          <div id="studentJoinArea" class="join-area">
+            <div class="join-disc" aria-hidden="true"><span>✳</span></div>
+            <label for="studentNameInput">Dein Vor- und Nachname</label>
+            <input id="studentNameInput" type="text" maxlength="60" autocomplete="name" placeholder="Vorname Nachname" required>
+            <button id="joinBtn" type="button" class="btn primary giant" disabled>Ich bin dabei! <span aria-hidden="true">✓</span></button>
+            <div class="microcopy">Der Name kann nur einmal belegt werden. Die Lehrperson prüft die Teilnahme. Eine Namenseingabe ist kein Identitätsnachweis.</div>
+          </div>
+          <div id="studentWaiting" class="hidden">
+            <div class="waiting-check" aria-hidden="true">✓</div>
+            <div class="waiting-label" role="status">Dein Check-in wurde übernommen.</div>
+            <div class="person-display" id="selfName"></div>
+            <p class="muted centered">Bitte warten. Die Lehrperson beendet den Check-in, sobald alle anwesenden Personen angemeldet sind.</p>
+          </div>
+          <div id="studentResult" class="hidden">
+            <div class="wheel-area"><div class="wheel-pointer" aria-hidden="true"></div><canvas id="wheel" width="760" height="760" role="img" aria-label="2-er-Gruppen-Rad"></canvas></div>
+            <div id="spinningLabel" class="spinning-label hidden" aria-live="polite"></div>
+            <button id="spinWheelBtn" class="btn primary giant wheel-spin-button hidden" type="button" disabled>Rad drehen</button>
+            <div id="myGroup" class="result-box hidden" role="status" aria-live="polite"><span>DEINE ZUGETEILTE GRUPPE</span><strong id="groupName"></strong><small id="resultOwner"></small><p class="result-note">Diese Zuteilung bleibt gespeichert.</p></div>
+          </div>
+          <div id="studentError" class="alert error hidden" role="alert"></div>
+        </div>
+        <aside id="waitingSidebar" class="card student-side hidden">
+          <div class="side-title"><div><div class="eyebrow">LIVE-CHECK-IN</div><h2>Wir sind dabei</h2></div><span class="live-dot" aria-hidden="true"></span></div>
+          <div class="count"><strong id="studentCount">0</strong><span>Personen eingecheckt</span></div>
+          <ol id="studentNames" class="names-list"></ol>
+          <p class="microcopy">Die Reihenfolge des Check-ins beeinflusst die Auslosung nicht.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="teacherAuth" class="card auth-card hidden">
+      <div class="eyebrow">VERWALTUNG</div>
+      <h1>Lehrerbereich</h1>
+      <p class="muted">Hier erstellst du Gruppeneinteilungen, verteilst einen gemeinsamen Klassenlink und gibst die Ergebnisse frei.</p>
+      <button id="loginBtn" type="button" class="btn primary">Mit Google anmelden</button>
+      <p class="microcopy">Der Lehrerbereich sollte als eigener Browser-Tab geöffnet werden, nicht innerhalb eines Moodle-iFrames.</p>
+    </section>
+
+    <section id="teacherApp" class="hidden" aria-label="Lehrerbereich">
+      <div class="teacher-top"><div><div class="eyebrow">VERWALTUNG</div><h1>Meine Auslosungen</h1></div><div class="teacher-head-buttons"><button id="newRoundBtn" class="btn primary" type="button">+ Neue Runde</button><button id="logoutBtn" class="btn secondary" type="button">Abmelden</button></div></div>
+      <div class="teacher-layout">
+        <aside class="card teacher-left">
+          <div class="panel-heading"><h2>Runden</h2><span id="roundTotal" class="chip">0</span></div>
+          <div id="roundList" class="round-list" aria-label="Eigene Runden"></div>
+        </aside>
+        <div class="teacher-right">
+          <section class="card" id="createBox">
+            <div class="eyebrow">NEUE EINTEILUNG</div>
+            <h2>Runde erstellen</h2>
+            <form id="createForm">
+              <label for="classTitle">Bezeichnung der Runde</label>
+              <input id="classTitle" type="text" maxlength="100" placeholder="z. B. DIG 2A – Gruppenarbeit" required>
+              <div class="fixed-groups-box" aria-label="Feste Gruppeneinteilung">
+                <strong>Genau zwei Gruppen</strong>
+                <div class="fixed-groups">
+                  <span class="group-chip group-one">Gruppe 1</span>
+                  <span class="group-chip group-two">Gruppe 2</span>
+                </div>
+                <p class="microcopy">Beide Gruppen sind fest vorgegeben. Bei ungerader Zahl wird zufällig bestimmt, welche eine Person mehr erhält.</p>
+              </div>
+              <p class="microcopy">Es ist keine Klassenliste erforderlich. Die Schülerinnen und Schüler geben ihre Namen selbst ein. Nur tatsächlich eingecheckte Personen nehmen an der Auslosung teil.</p>
+              <button class="btn primary" id="createBtn" type="submit">Neue Runde erstellen <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+          <section class="card hidden" id="roundDetail">
+            <div class="detail-head"><div><div id="roundStateLabel" class="eyebrow">CHECK-IN OFFEN</div><h2 id="detailTitle"></h2></div><div class="teacher-head-buttons"><button id="printBtn" type="button" class="btn secondary hidden">Drucken</button><button id="deleteRoundBtn" type="button" class="btn secondary">Runde löschen</button></div></div>
+            <div class="stat-grid"><div class="stat"><strong id="detailCount">0</strong><span>eingecheckt</span></div><div class="stat"><strong id="detailGroupCount">0</strong><span>Gruppen</span></div><div class="stat"><strong id="detailRosterCount">1</strong><span>Klassenlink</span></div></div>
+            <div id="openRoundControls">
+              <h3>Feste Gruppenziele</h3>
+              <div class="fixed-groups"><span class="group-chip group-one">Gruppe 1</span><span class="group-chip group-two">Gruppe 2</span></div>
+              <p class="microcopy">Die Gruppenanzahl ist auf genau zwei festgelegt; die verbindliche Zuteilung erfolgt erst beim Abschluss.</p>
+              <div class="divider"></div>
+              <h3>Check-in-Übersicht</h3>
+              <p class="microcopy">Die Liste zeigt die selbst eingegebenen Namen. Prüfe vor der Auslosung, ob die eingecheckten Personen tatsächlich anwesend sind. Falsche Einträge kannst du entfernen.</p>
+              <div id="rosterList" class="roster-list"></div>
+              <div class="divider"></div>
+              <h3>Gemeinsamer Klassenlink</h3>
+              <p class="microcopy">Diesen einen Link an die Klasse verteilen, beispielsweise über Moodle. Jede Person gibt ihren eigenen Namen ein. Die Links stehen auch nach einem erneuten Öffnen der Runde bereit.</p>
+              <input id="sharedLink" aria-label="Gemeinsamer Klassenlink" type="text" readonly>
+              <button id="copySharedLink" type="button" class="btn secondary">Klassenlink kopieren</button>
+              <p class="microcopy">Wer den Link erhält, kann einen Namen beanspruchen. Die Lehrperson prüft die Namen und die Anwesenheit vor der Freigabe.</p>
+              <div class="divider"></div>
+              <div class="closure-box"><h3>Check-in abschließen</h3><p>Prüfe die eingegangenen Namen. Erst durch deinen Abschluss werden alle gültig eingecheckten Personen zufällig eingeteilt.</p><button id="finalizeBtn" type="button" class="btn primary danger-action">Check-in abschließen und auslosen</button></div>
+            </div>
+            <div id="publishedControls" class="hidden"><h3>Auslosung abgeschlossen</h3><p class="muted">Die Teilnehmerinnen und Teilnehmer erhalten ihre individuelle Gruppe. Die Gruppengrößen unterscheiden sich höchstens um eine Person.</p><div id="groupGrid" class="group-grid"></div><button id="exportResults" type="button" class="btn primary">Ergebnisse als CSV exportieren</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <div id="globalStatus" class="toast hidden" role="status" aria-live="polite"></div>
+  </main>
+  <footer class="footer">2-er-Gruppen-Rad · Getrennt vom ursprünglichen Gefühlskarten-Rad · Klassenlink nur an die vorgesehene Gruppe geben · Keine verifizierte Identität durch Namenseingabe</footer>
+  <script type="module" src="./app.js?v=gruppen-v1-20261209"></script>
+</body>
+</html>

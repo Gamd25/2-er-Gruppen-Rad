@@ -1,0 +1,27 @@
+{
+  "project": "2-er-Gruppen-Rad v1",
+  "source": "user-uploaded episoden-gluecksrad-main.zip",
+  "file_hashes": {
+    ".github/workflows/pages.yml": "356b8a62a686b070184414f2298b3fef22a1a3a4726041bfa54ee22544c47437",
+    ".gitignore": "c6d34f92456e39ceccad86161c79d8223cf6f41887b926e0d69e9bd34b569457",
+    "README.md": "e0d07581f506f283854e45c8230594e31bf5d1374ad5d07856d1b5f51279a277",
+    "firebase.json": "439cabf47929b0fc17268aa21abb087eea871b81ab2e0d763898e516a3b20a4f",
+    "firestore.rules": "7ea1dc2fbf619f190f79be30bc9e07005717bdf1ebe65b9e03432cba686c156a",
+    "package.json": "ef22b03d9f1885744c16c46438dfa64e04f9f2787602ab10fff2a8d63f325a3c",
+    "tests/groups.test.mjs": "33e1a3b2c5ba6a172c4258bba8cab25e06a62bb8880c666bdd11afc2b4ee2eb7",
+    "tests/project-contract.test.mjs": "8ce3eb1ffbe7c9f9a1eb9e2280c283ce955d1024cd519c4a293c89e4b1046c3d",
+    "tests/wheel.test.mjs": "eed4e68723eb4d2e7e4d043808f3c81415d5a54c78eb7e6bf51bb16dcd1585a9",
+    "web/app.js": "e7ba22eb4a3d329c321f93c5d2559f786912eec33860dd324379c4f03846cbdb",
+    "web/checkin-status.js": "6734a6a85fdae2d777015500d534db399ce9961e5646e768621c0010a60b6f84",
+    "web/config.js": "b1c30bb20ca4405977dac01ccc01f8d25d49e4ac9e9e524e18eac7d58d480693",
+    "web/draw-logic.js": "909c237e366ada7a55fc44c19f07bfe6a31408a49657da7cc2e56c50748ae500",
+    "web/episode-result.js": "b9f716f3f24a0f24ed28163fcc2884aab2f27d10015ea626db66896ea9adc3a2",
+    "web/index.html": "bc77fb2c3ba9ed6303822b8b3ebc5db01c6e2429509b253279a325a3c15b1fd3",
+    "web/shared-backend.js": "788a216e5509512f818cdcb7d92898488902b4a35e0c3718618657b2a2b9c787",
+    "web/shared-logic.js": "d7b79231cf2be2d9fbb583cf6dc5afd9ac470ccf4b544b76b88ee0cbe6dd093e",
+    "web/style.css": "fa51209e7411f8df697842cb371e4998b9789a76dba5c879b24ae94a4961b448",
+    "web/wheel-audio.js": "0609b29d717140b6f6485b763abee660507af83a3e311f633139e972ceb88709",
+    "web/wheel-motion.js": "9dc7c21128a764b8c496f32ff0967d1919c24b2f99e8fbf8c4da0c62988839f5",
+    "web/wheel-spin-guard.js": "a02a06411904c57ea0487fbaed3dc959528b4496538cc3e8bf5dc7841b4f9a77"
+  }
+}
